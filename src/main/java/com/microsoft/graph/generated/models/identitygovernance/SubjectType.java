@@ -6,6 +6,7 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public enum SubjectType implements ValuedEnum {
     User("user"),
+    AgentIdentity("agentIdentity"),
     UnknownFutureValue("unknownFutureValue"),
     ProvisioningObject("provisioningObject");
     public final String value;
@@ -19,6 +20,7 @@ public enum SubjectType implements ValuedEnum {
         Objects.requireNonNull(searchValue);
         switch(searchValue) {
             case "user": return User;
+            case "agentIdentity": return AgentIdentity;
             case "unknownFutureValue": return UnknownFutureValue;
             case "provisioningObject": return ProvisioningObject;
             default: return null;

@@ -59,7 +59,16 @@ public class AuthenticationMethod extends Entity implements Parsable {
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(super.getFieldDeserializers());
         deserializerMap.put("createdDateTime", (n) -> { this.setCreatedDateTime(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("lastUsedDateTime", (n) -> { this.setLastUsedDateTime(n.getOffsetDateTimeValue()); });
         return deserializerMap;
+    }
+    /**
+     * Gets the lastUsedDateTime property value. The date and time of the authentication method&apos;s latest successful use, when usage data is available. Read-only. Nullable. The timestamp uses ISO 8601 format and is always in UTC. For example, 2026-10-28T15:30:00Z.
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getLastUsedDateTime() {
+        return this.backingStore.get("lastUsedDateTime");
     }
     /**
      * Serializes information the current object
@@ -69,6 +78,7 @@ public class AuthenticationMethod extends Entity implements Parsable {
         Objects.requireNonNull(writer);
         super.serialize(writer);
         writer.writeOffsetDateTimeValue("createdDateTime", this.getCreatedDateTime());
+        writer.writeOffsetDateTimeValue("lastUsedDateTime", this.getLastUsedDateTime());
     }
     /**
      * Sets the createdDateTime property value. Represents the date and time when an entity was created. Read-only.
@@ -76,5 +86,12 @@ public class AuthenticationMethod extends Entity implements Parsable {
      */
     public void setCreatedDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.backingStore.set("createdDateTime", value);
+    }
+    /**
+     * Sets the lastUsedDateTime property value. The date and time of the authentication method&apos;s latest successful use, when usage data is available. Read-only. Nullable. The timestamp uses ISO 8601 format and is always in UTC. For example, 2026-10-28T15:30:00Z.
+     * @param value Value to set for the lastUsedDateTime property.
+     */
+    public void setLastUsedDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.backingStore.set("lastUsedDateTime", value);
     }
 }

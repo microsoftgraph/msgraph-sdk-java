@@ -45,6 +45,8 @@ public class Printer extends PrinterBase implements Parsable {
         deserializerMap.put("hasPhysicalDevice", (n) -> { this.setHasPhysicalDevice(n.getBooleanValue()); });
         deserializerMap.put("isShared", (n) -> { this.setIsShared(n.getBooleanValue()); });
         deserializerMap.put("lastSeenDateTime", (n) -> { this.setLastSeenDateTime(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("printerProvidedReleaseSupport", (n) -> { this.setPrinterProvidedReleaseSupport(n.getObjectValue(PrinterProvidedReleaseSupport::createFromDiscriminatorValue)); });
+        deserializerMap.put("pullPrintPrinters", (n) -> { this.setPullPrintPrinters(n.getCollectionOfObjectValues(PullPrintPrinter::createFromDiscriminatorValue)); });
         deserializerMap.put("registeredDateTime", (n) -> { this.setRegisteredDateTime(n.getOffsetDateTimeValue()); });
         deserializerMap.put("shares", (n) -> { this.setShares(n.getCollectionOfObjectValues(PrinterShare::createFromDiscriminatorValue)); });
         deserializerMap.put("taskTriggers", (n) -> { this.setTaskTriggers(n.getCollectionOfObjectValues(PrintTaskTrigger::createFromDiscriminatorValue)); });
@@ -73,6 +75,22 @@ public class Printer extends PrinterBase implements Parsable {
     @jakarta.annotation.Nullable
     public OffsetDateTime getLastSeenDateTime() {
         return this.backingStore.get("lastSeenDateTime");
+    }
+    /**
+     * Gets the printerProvidedReleaseSupport property value. The printerProvidedReleaseSupport property
+     * @return a {@link PrinterProvidedReleaseSupport}
+     */
+    @jakarta.annotation.Nullable
+    public PrinterProvidedReleaseSupport getPrinterProvidedReleaseSupport() {
+        return this.backingStore.get("printerProvidedReleaseSupport");
+    }
+    /**
+     * Gets the pullPrintPrinters property value. The pull print printers that this printer is a member of.
+     * @return a {@link java.util.List<PullPrintPrinter>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<PullPrintPrinter> getPullPrintPrinters() {
+        return this.backingStore.get("pullPrintPrinters");
     }
     /**
      * Gets the registeredDateTime property value. The DateTimeOffset when the printer was registered. Read-only.
@@ -109,6 +127,8 @@ public class Printer extends PrinterBase implements Parsable {
         writer.writeBooleanValue("hasPhysicalDevice", this.getHasPhysicalDevice());
         writer.writeBooleanValue("isShared", this.getIsShared());
         writer.writeOffsetDateTimeValue("lastSeenDateTime", this.getLastSeenDateTime());
+        writer.writeObjectValue("printerProvidedReleaseSupport", this.getPrinterProvidedReleaseSupport());
+        writer.writeCollectionOfObjectValues("pullPrintPrinters", this.getPullPrintPrinters());
         writer.writeOffsetDateTimeValue("registeredDateTime", this.getRegisteredDateTime());
         writer.writeCollectionOfObjectValues("shares", this.getShares());
         writer.writeCollectionOfObjectValues("taskTriggers", this.getTaskTriggers());
@@ -140,6 +160,20 @@ public class Printer extends PrinterBase implements Parsable {
      */
     public void setLastSeenDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.backingStore.set("lastSeenDateTime", value);
+    }
+    /**
+     * Sets the printerProvidedReleaseSupport property value. The printerProvidedReleaseSupport property
+     * @param value Value to set for the printerProvidedReleaseSupport property.
+     */
+    public void setPrinterProvidedReleaseSupport(@jakarta.annotation.Nullable final PrinterProvidedReleaseSupport value) {
+        this.backingStore.set("printerProvidedReleaseSupport", value);
+    }
+    /**
+     * Sets the pullPrintPrinters property value. The pull print printers that this printer is a member of.
+     * @param value Value to set for the pullPrintPrinters property.
+     */
+    public void setPullPrintPrinters(@jakarta.annotation.Nullable final java.util.List<PullPrintPrinter> value) {
+        this.backingStore.set("pullPrintPrinters", value);
     }
     /**
      * Sets the registeredDateTime property value. The DateTimeOffset when the printer was registered. Read-only.

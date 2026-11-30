@@ -6,6 +6,7 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public enum ConnectorType implements ValuedEnum {
     SapIag("sapIag"),
+    SapAc("sapAc"),
     UnknownFutureValue("unknownFutureValue");
     public final String value;
     ConnectorType(final String value) {
@@ -18,6 +19,7 @@ public enum ConnectorType implements ValuedEnum {
         Objects.requireNonNull(searchValue);
         switch(searchValue) {
             case "sapIag": return SapIag;
+            case "sapAc": return SapAc;
             case "unknownFutureValue": return UnknownFutureValue;
             default: return null;
         }

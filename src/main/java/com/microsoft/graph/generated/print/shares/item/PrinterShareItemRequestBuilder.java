@@ -6,6 +6,7 @@ import com.microsoft.graph.print.shares.item.allowedgroups.AllowedGroupsRequestB
 import com.microsoft.graph.print.shares.item.allowedusers.AllowedUsersRequestBuilder;
 import com.microsoft.graph.print.shares.item.jobs.JobsRequestBuilder;
 import com.microsoft.graph.print.shares.item.printer.PrinterRequestBuilder;
+import com.microsoft.graph.print.shares.item.pullprintprinter.PullPrintPrinterRequestBuilder;
 import com.microsoft.kiota.BaseRequestBuilder;
 import com.microsoft.kiota.BaseRequestConfiguration;
 import com.microsoft.kiota.HttpMethod;
@@ -55,6 +56,14 @@ public class PrinterShareItemRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public PrinterRequestBuilder printer() {
         return new PrinterRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * Provides operations to manage the pullPrintPrinter property of the microsoft.graph.printerShare entity.
+     * @return a {@link PullPrintPrinterRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public PullPrintPrinterRequestBuilder pullPrintPrinter() {
+        return new PullPrintPrinterRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Instantiates a new {@link PrinterShareItemRequestBuilder} and sets the default values.
