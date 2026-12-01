@@ -37,7 +37,7 @@ public class RightsRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/security/dataSecurityAndGovernance/sensitivityLabels/{sensitivityLabel%2Did}/rights{?%24expand,%24select}", rawUrl);
     }
     /**
-     * Get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions.
+     * Get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions. Before calling this API, ensure that your organization meets the following requirements:
      * @return a {@link UsageRightsIncluded}
      * @throws ODataError When receiving a 4XX or 5XX status code
      * @see <a href="https://learn.microsoft.com/graph/api/usagerightsincluded-get?view=graph-rest-1.0">Find more info here</a>
@@ -47,7 +47,7 @@ public class RightsRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions.
+     * Get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions. Before calling this API, ensure that your organization meets the following requirements:
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link UsageRightsIncluded}
      * @throws ODataError When receiving a 4XX or 5XX status code
@@ -61,7 +61,7 @@ public class RightsRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, UsageRightsIncluded::createFromDiscriminatorValue);
     }
     /**
-     * Get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions.
+     * Get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions. Before calling this API, ensure that your organization meets the following requirements:
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -69,7 +69,7 @@ public class RightsRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions.
+     * Get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions. Before calling this API, ensure that your organization meets the following requirements:
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -91,7 +91,7 @@ public class RightsRequestBuilder extends BaseRequestBuilder {
         return new RightsRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * Get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions.
+     * Get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions. Before calling this API, ensure that your organization meets the following requirements:
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

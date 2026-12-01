@@ -20,16 +20,33 @@ import com.microsoft.graph.models.externalconnectors.ExternalGroup;
 import com.microsoft.graph.models.externalconnectors.ExternalItem;
 import com.microsoft.graph.models.externalconnectors.Identity;
 import com.microsoft.graph.models.externalconnectors.Schema;
+import com.microsoft.graph.models.identitygovernance.AccessPackageAssignmentRequiredRule;
+import com.microsoft.graph.models.identitygovernance.AgentIdentityLifecycle;
+import com.microsoft.graph.models.identitygovernance.AgentIdentityLifecyclePolicy;
+import com.microsoft.graph.models.identitygovernance.AttestationComplianceIssue;
+import com.microsoft.graph.models.identitygovernance.ComplianceIssue;
 import com.microsoft.graph.models.identitygovernance.CustomTaskExtension;
+import com.microsoft.graph.models.identitygovernance.GuestLifecyclePolicy;
+import com.microsoft.graph.models.identitygovernance.IdentityLifecycle;
+import com.microsoft.graph.models.identitygovernance.InactivityRule;
 import com.microsoft.graph.models.identitygovernance.Insights;
+import com.microsoft.graph.models.identitygovernance.InvitationRedemptionRule;
 import com.microsoft.graph.models.identitygovernance.LifecycleManagementSettings;
+import com.microsoft.graph.models.identitygovernance.LifecyclePolicy;
+import com.microsoft.graph.models.identitygovernance.LifecyclePolicyPriorityConfiguration;
+import com.microsoft.graph.models.identitygovernance.LifecyclePolicyReport;
+import com.microsoft.graph.models.identitygovernance.LifecyclePolicyRule;
+import com.microsoft.graph.models.identitygovernance.LifecyclePolicySubjectReport;
 import com.microsoft.graph.models.identitygovernance.LifecycleWorkflowsContainer;
+import com.microsoft.graph.models.identitygovernance.PeriodicAttestationRule;
 import com.microsoft.graph.models.identitygovernance.Run;
+import com.microsoft.graph.models.identitygovernance.SponsorPresenceRule;
 import com.microsoft.graph.models.identitygovernance.SubjectProcessingResult;
 import com.microsoft.graph.models.identitygovernance.Task;
 import com.microsoft.graph.models.identitygovernance.TaskDefinition;
 import com.microsoft.graph.models.identitygovernance.TaskProcessingResult;
 import com.microsoft.graph.models.identitygovernance.TaskReport;
+import com.microsoft.graph.models.identitygovernance.UserIdentityLifecycle;
 import com.microsoft.graph.models.identitygovernance.UserProcessingResult;
 import com.microsoft.graph.models.identitygovernance.WorkflowTemplate;
 import com.microsoft.graph.models.partners.billing.AzureAggregatedUsage;
@@ -660,16 +677,33 @@ public class Entity implements AdditionalDataHolder, BackedModel, Parsable {
             case "#microsoft.graph.identityBuiltInUserFlowAttribute": return new IdentityBuiltInUserFlowAttribute();
             case "#microsoft.graph.identityContainer": return new IdentityContainer();
             case "#microsoft.graph.identityCustomUserFlowAttribute": return new IdentityCustomUserFlowAttribute();
+            case "#microsoft.graph.identityGovernance.accessPackageAssignmentRequiredRule": return new AccessPackageAssignmentRequiredRule();
+            case "#microsoft.graph.identityGovernance.agentIdentityLifecycle": return new AgentIdentityLifecycle();
+            case "#microsoft.graph.identityGovernance.agentIdentityLifecyclePolicy": return new AgentIdentityLifecyclePolicy();
+            case "#microsoft.graph.identityGovernance.attestationComplianceIssue": return new AttestationComplianceIssue();
+            case "#microsoft.graph.identityGovernance.complianceIssue": return new ComplianceIssue();
             case "#microsoft.graph.identityGovernance.customTaskExtension": return new CustomTaskExtension();
+            case "#microsoft.graph.identityGovernance.guestLifecyclePolicy": return new GuestLifecyclePolicy();
+            case "#microsoft.graph.identityGovernance.identityLifecycle": return new IdentityLifecycle();
+            case "#microsoft.graph.identityGovernance.inactivityRule": return new InactivityRule();
             case "#microsoft.graph.identityGovernance.insights": return new Insights();
+            case "#microsoft.graph.identityGovernance.invitationRedemptionRule": return new InvitationRedemptionRule();
             case "#microsoft.graph.identityGovernance.lifecycleManagementSettings": return new LifecycleManagementSettings();
+            case "#microsoft.graph.identityGovernance.lifecyclePolicy": return new LifecyclePolicy();
+            case "#microsoft.graph.identityGovernance.lifecyclePolicyPriorityConfiguration": return new LifecyclePolicyPriorityConfiguration();
+            case "#microsoft.graph.identityGovernance.lifecyclePolicyReport": return new LifecyclePolicyReport();
+            case "#microsoft.graph.identityGovernance.lifecyclePolicyRule": return new LifecyclePolicyRule();
+            case "#microsoft.graph.identityGovernance.lifecyclePolicySubjectReport": return new LifecyclePolicySubjectReport();
             case "#microsoft.graph.identityGovernance.lifecycleWorkflowsContainer": return new LifecycleWorkflowsContainer();
+            case "#microsoft.graph.identityGovernance.periodicAttestationRule": return new PeriodicAttestationRule();
             case "#microsoft.graph.identityGovernance.run": return new Run();
+            case "#microsoft.graph.identityGovernance.sponsorPresenceRule": return new SponsorPresenceRule();
             case "#microsoft.graph.identityGovernance.subjectProcessingResult": return new SubjectProcessingResult();
             case "#microsoft.graph.identityGovernance.task": return new Task();
             case "#microsoft.graph.identityGovernance.taskDefinition": return new TaskDefinition();
             case "#microsoft.graph.identityGovernance.taskProcessingResult": return new TaskProcessingResult();
             case "#microsoft.graph.identityGovernance.taskReport": return new TaskReport();
+            case "#microsoft.graph.identityGovernance.userIdentityLifecycle": return new UserIdentityLifecycle();
             case "#microsoft.graph.identityGovernance.userProcessingResult": return new UserProcessingResult();
             case "#microsoft.graph.identityGovernance.workflowTemplate": return new WorkflowTemplate();
             case "#microsoft.graph.identityProvider": return new IdentityProvider();
@@ -693,6 +727,17 @@ public class Entity implements AdditionalDataHolder, BackedModel, Parsable {
             case "#microsoft.graph.iosCustomConfiguration": return new IosCustomConfiguration();
             case "#microsoft.graph.iosDeviceFeaturesConfiguration": return new IosDeviceFeaturesConfiguration();
             case "#microsoft.graph.iosGeneralDeviceConfiguration": return new IosGeneralDeviceConfiguration();
+        }
+        return null;
+    }
+    /**
+     * Creates a new instance of the appropriate class based on discriminator value
+     * @param discriminatorValue Discriminator value from the payload
+     * @return a {@link Entity}
+     */
+    @jakarta.annotation.Nonnull
+    private static Entity createFromDiscriminatorValue_1(@jakarta.annotation.Nonnull final String discriminatorValue) {
+        switch (discriminatorValue) {
             case "#microsoft.graph.iosiPadOSWebClip": return new IosiPadOSWebClip();
             case "#microsoft.graph.iosLobApp": return new IosLobApp();
             case "#microsoft.graph.iosLobAppProvisioningConfigurationAssignment": return new IosLobAppProvisioningConfigurationAssignment();
@@ -710,17 +755,6 @@ public class Entity implements AdditionalDataHolder, BackedModel, Parsable {
             case "#microsoft.graph.itemAnalytics": return new ItemAnalytics();
             case "#microsoft.graph.itemAttachment": return new ItemAttachment();
             case "#microsoft.graph.itemInsights": return new ItemInsights();
-        }
-        return null;
-    }
-    /**
-     * Creates a new instance of the appropriate class based on discriminator value
-     * @param discriminatorValue Discriminator value from the payload
-     * @return a {@link Entity}
-     */
-    @jakarta.annotation.Nonnull
-    private static Entity createFromDiscriminatorValue_1(@jakarta.annotation.Nonnull final String discriminatorValue) {
-        switch (discriminatorValue) {
             case "#microsoft.graph.itemRetentionLabel": return new ItemRetentionLabel();
             case "#microsoft.graph.labelContentRight": return new LabelContentRight();
             case "#microsoft.graph.landingPage": return new LandingPage();
@@ -962,6 +996,8 @@ public class Entity implements AdditionalDataHolder, BackedModel, Parsable {
             case "#microsoft.graph.protectionUnitsBulkJobBase": return new ProtectionUnitsBulkJobBase();
             case "#microsoft.graph.provisioningObjectSummary": return new ProvisioningObjectSummary();
             case "#microsoft.graph.publicKeyInfrastructureRoot": return new PublicKeyInfrastructureRoot();
+            case "#microsoft.graph.pullPrintPrinter": return new PullPrintPrinter();
+            case "#microsoft.graph.pullPrintPrinterCreateOperation": return new PullPrintPrinterCreateOperation();
             case "#microsoft.graph.qrCode": return new QrCode();
             case "#microsoft.graph.qrCodePinAuthenticationMethod": return new QrCodePinAuthenticationMethod();
             case "#microsoft.graph.qrCodePinAuthenticationMethodConfiguration": return new QrCodePinAuthenticationMethodConfiguration();
@@ -1202,6 +1238,17 @@ public class Entity implements AdditionalDataHolder, BackedModel, Parsable {
             case "#microsoft.graph.teamsApp": return new TeamsApp();
             case "#microsoft.graph.teamsAppDefinition": return new TeamsAppDefinition();
             case "#microsoft.graph.teamsAppInstallation": return new TeamsAppInstallation();
+        }
+        return null;
+    }
+    /**
+     * Creates a new instance of the appropriate class based on discriminator value
+     * @param discriminatorValue Discriminator value from the payload
+     * @return a {@link Entity}
+     */
+    @jakarta.annotation.Nonnull
+    private static Entity createFromDiscriminatorValue_2(@jakarta.annotation.Nonnull final String discriminatorValue) {
+        switch (discriminatorValue) {
             case "#microsoft.graph.teamsAppSettings": return new TeamsAppSettings();
             case "#microsoft.graph.teamsAsyncOperation": return new TeamsAsyncOperation();
             case "#microsoft.graph.teamsTab": return new TeamsTab();
@@ -1221,17 +1268,6 @@ public class Entity implements AdditionalDataHolder, BackedModel, Parsable {
             case "#microsoft.graph.tenantProtectionScopeContainer": return new TenantProtectionScopeContainer();
             case "#microsoft.graph.termsAndConditions": return new TermsAndConditions();
             case "#microsoft.graph.termsAndConditionsAcceptanceStatus": return new TermsAndConditionsAcceptanceStatus();
-        }
-        return null;
-    }
-    /**
-     * Creates a new instance of the appropriate class based on discriminator value
-     * @param discriminatorValue Discriminator value from the payload
-     * @return a {@link Entity}
-     */
-    @jakarta.annotation.Nonnull
-    private static Entity createFromDiscriminatorValue_2(@jakarta.annotation.Nonnull final String discriminatorValue) {
-        switch (discriminatorValue) {
             case "#microsoft.graph.termsAndConditionsAssignment": return new TermsAndConditionsAssignment();
             case "#microsoft.graph.termsOfUseContainer": return new TermsOfUseContainer();
             case "#microsoft.graph.termStore.group": return new Group();

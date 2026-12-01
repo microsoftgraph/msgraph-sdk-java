@@ -5,6 +5,8 @@ import com.microsoft.graph.models.PrintJob;
 import com.microsoft.graph.models.PrintJobCollectionResponse;
 import com.microsoft.graph.print.printers.item.jobs.count.CountRequestBuilder;
 import com.microsoft.graph.print.printers.item.jobs.item.PrintJobItemRequestBuilder;
+import com.microsoft.graph.print.printers.item.jobs.release.ReleaseRequestBuilder;
+import com.microsoft.graph.print.printers.item.jobs.releasewait.ReleaseWaitRequestBuilder;
 import com.microsoft.kiota.BaseRequestBuilder;
 import com.microsoft.kiota.BaseRequestConfiguration;
 import com.microsoft.kiota.HttpMethod;
@@ -30,6 +32,22 @@ public class JobsRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public CountRequestBuilder count() {
         return new CountRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * Provides operations to call the release method.
+     * @return a {@link ReleaseRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public ReleaseRequestBuilder release() {
+        return new ReleaseRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * Provides operations to call the releaseWait method.
+     * @return a {@link ReleaseWaitRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public ReleaseWaitRequestBuilder releaseWait() {
+        return new ReleaseWaitRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Provides operations to manage the jobs property of the microsoft.graph.printerBase entity.

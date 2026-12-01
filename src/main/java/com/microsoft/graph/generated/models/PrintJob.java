@@ -26,7 +26,7 @@ public class PrintJob extends Entity implements Parsable {
         return new PrintJob();
     }
     /**
-     * Gets the acknowledgedDateTime property value. The dateTimeOffset when the job was acknowledged. Read-only.
+     * Gets the acknowledgedDateTime property value. The date and time when the job was acknowledged. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -50,7 +50,7 @@ public class PrintJob extends Entity implements Parsable {
         return this.backingStore.get("createdBy");
     }
     /**
-     * Gets the createdDateTime property value. The DateTimeOffset when the job was created. Read-only.
+     * Gets the createdDateTime property value. The date and time when the job was created. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -89,6 +89,7 @@ public class PrintJob extends Entity implements Parsable {
         deserializerMap.put("isFetchable", (n) -> { this.setIsFetchable(n.getBooleanValue()); });
         deserializerMap.put("redirectedFrom", (n) -> { this.setRedirectedFrom(n.getStringValue()); });
         deserializerMap.put("redirectedTo", (n) -> { this.setRedirectedTo(n.getStringValue()); });
+        deserializerMap.put("releasedDateTime", (n) -> { this.setReleasedDateTime(n.getOffsetDateTimeValue()); });
         deserializerMap.put("status", (n) -> { this.setStatus(n.getObjectValue(PrintJobStatus::createFromDiscriminatorValue)); });
         deserializerMap.put("tasks", (n) -> { this.setTasks(n.getCollectionOfObjectValues(PrintTask::createFromDiscriminatorValue)); });
         return deserializerMap;
@@ -116,6 +117,14 @@ public class PrintJob extends Entity implements Parsable {
     @jakarta.annotation.Nullable
     public String getRedirectedTo() {
         return this.backingStore.get("redirectedTo");
+    }
+    /**
+     * Gets the releasedDateTime property value. The date and time when the print job was released for printing. This property can be absent for jobs that aren&apos;t released. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z.
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getReleasedDateTime() {
+        return this.backingStore.get("releasedDateTime");
     }
     /**
      * Gets the status property value. The status property
@@ -149,11 +158,12 @@ public class PrintJob extends Entity implements Parsable {
         writer.writeBooleanValue("isFetchable", this.getIsFetchable());
         writer.writeStringValue("redirectedFrom", this.getRedirectedFrom());
         writer.writeStringValue("redirectedTo", this.getRedirectedTo());
+        writer.writeOffsetDateTimeValue("releasedDateTime", this.getReleasedDateTime());
         writer.writeObjectValue("status", this.getStatus());
         writer.writeCollectionOfObjectValues("tasks", this.getTasks());
     }
     /**
-     * Sets the acknowledgedDateTime property value. The dateTimeOffset when the job was acknowledged. Read-only.
+     * Sets the acknowledgedDateTime property value. The date and time when the job was acknowledged. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z.
      * @param value Value to set for the acknowledgedDateTime property.
      */
     public void setAcknowledgedDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
@@ -174,7 +184,7 @@ public class PrintJob extends Entity implements Parsable {
         this.backingStore.set("createdBy", value);
     }
     /**
-     * Sets the createdDateTime property value. The DateTimeOffset when the job was created. Read-only.
+     * Sets the createdDateTime property value. The date and time when the job was created. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z.
      * @param value Value to set for the createdDateTime property.
      */
     public void setCreatedDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
@@ -214,6 +224,13 @@ public class PrintJob extends Entity implements Parsable {
      */
     public void setRedirectedTo(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("redirectedTo", value);
+    }
+    /**
+     * Sets the releasedDateTime property value. The date and time when the print job was released for printing. This property can be absent for jobs that aren&apos;t released. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z.
+     * @param value Value to set for the releasedDateTime property.
+     */
+    public void setReleasedDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.backingStore.set("releasedDateTime", value);
     }
     /**
      * Sets the status property value. The status property

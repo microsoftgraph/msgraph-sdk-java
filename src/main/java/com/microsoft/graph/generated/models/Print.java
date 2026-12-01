@@ -69,11 +69,12 @@ public class Print implements AdditionalDataHolder, BackedModel, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(8);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(9);
         deserializerMap.put("connectors", (n) -> { this.setConnectors(n.getCollectionOfObjectValues(PrintConnector::createFromDiscriminatorValue)); });
         deserializerMap.put("@odata.type", (n) -> { this.setOdataType(n.getStringValue()); });
         deserializerMap.put("operations", (n) -> { this.setOperations(n.getCollectionOfObjectValues(PrintOperation::createFromDiscriminatorValue)); });
         deserializerMap.put("printers", (n) -> { this.setPrinters(n.getCollectionOfObjectValues(Printer::createFromDiscriminatorValue)); });
+        deserializerMap.put("pullPrintPrinters", (n) -> { this.setPullPrintPrinters(n.getCollectionOfObjectValues(PullPrintPrinter::createFromDiscriminatorValue)); });
         deserializerMap.put("services", (n) -> { this.setServices(n.getCollectionOfObjectValues(PrintService::createFromDiscriminatorValue)); });
         deserializerMap.put("settings", (n) -> { this.setSettings(n.getObjectValue(PrintSettings::createFromDiscriminatorValue)); });
         deserializerMap.put("shares", (n) -> { this.setShares(n.getCollectionOfObjectValues(PrinterShare::createFromDiscriminatorValue)); });
@@ -103,6 +104,14 @@ public class Print implements AdditionalDataHolder, BackedModel, Parsable {
     @jakarta.annotation.Nullable
     public java.util.List<Printer> getPrinters() {
         return this.backingStore.get("printers");
+    }
+    /**
+     * Gets the pullPrintPrinters property value. The list of pull print printers registered in the tenant.
+     * @return a {@link java.util.List<PullPrintPrinter>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<PullPrintPrinter> getPullPrintPrinters() {
+        return this.backingStore.get("pullPrintPrinters");
     }
     /**
      * Gets the services property value. The list of available Universal Print service endpoints.
@@ -146,6 +155,7 @@ public class Print implements AdditionalDataHolder, BackedModel, Parsable {
         writer.writeStringValue("@odata.type", this.getOdataType());
         writer.writeCollectionOfObjectValues("operations", this.getOperations());
         writer.writeCollectionOfObjectValues("printers", this.getPrinters());
+        writer.writeCollectionOfObjectValues("pullPrintPrinters", this.getPullPrintPrinters());
         writer.writeCollectionOfObjectValues("services", this.getServices());
         writer.writeObjectValue("settings", this.getSettings());
         writer.writeCollectionOfObjectValues("shares", this.getShares());
@@ -194,6 +204,13 @@ public class Print implements AdditionalDataHolder, BackedModel, Parsable {
      */
     public void setPrinters(@jakarta.annotation.Nullable final java.util.List<Printer> value) {
         this.backingStore.set("printers", value);
+    }
+    /**
+     * Sets the pullPrintPrinters property value. The list of pull print printers registered in the tenant.
+     * @param value Value to set for the pullPrintPrinters property.
+     */
+    public void setPullPrintPrinters(@jakarta.annotation.Nullable final java.util.List<PullPrintPrinter> value) {
+        this.backingStore.set("pullPrintPrinters", value);
     }
     /**
      * Sets the services property value. The list of available Universal Print service endpoints.

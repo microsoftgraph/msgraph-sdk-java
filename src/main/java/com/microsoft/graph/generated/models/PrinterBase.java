@@ -28,6 +28,7 @@ public class PrinterBase extends Entity implements Parsable {
             switch (mappingValue) {
                 case "#microsoft.graph.printer": return new Printer();
                 case "#microsoft.graph.printerShare": return new PrinterShare();
+                case "#microsoft.graph.pullPrintPrinter": return new PullPrintPrinter();
             }
         }
         return new PrinterBase();
