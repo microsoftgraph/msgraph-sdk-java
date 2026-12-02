@@ -118,6 +118,7 @@ public class CopilotPackage extends Entity implements Parsable {
         deserializerMap.put("manifestId", (n) -> { this.setManifestId(n.getStringValue()); });
         deserializerMap.put("manifestVersion", (n) -> { this.setManifestVersion(n.getStringValue()); });
         deserializerMap.put("ownerId", (n) -> { this.setOwnerId(n.getStringValue()); });
+        deserializerMap.put("owners", (n) -> { this.setOwners(n.getCollectionOfObjectValues(PackageAccessEntity::createFromDiscriminatorValue)); });
         deserializerMap.put("platform", (n) -> { this.setPlatform(n.getStringValue()); });
         deserializerMap.put("publisher", (n) -> { this.setPublisher(n.getStringValue()); });
         deserializerMap.put("requestStatus", (n) -> { this.setRequestStatus(n.getEnumValue(CopilotPackageRequestStatus::forValue)); });
@@ -176,6 +177,14 @@ public class CopilotPackage extends Entity implements Parsable {
     @jakarta.annotation.Nullable
     public String getOwnerId() {
         return this.backingStore.get("ownerId");
+    }
+    /**
+     * Gets the owners property value. The owners property
+     * @return a {@link java.util.List<PackageAccessEntity>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<PackageAccessEntity> getOwners() {
+        return this.backingStore.get("owners");
     }
     /**
      * Gets the platform property value. The platform property
@@ -270,6 +279,7 @@ public class CopilotPackage extends Entity implements Parsable {
         writer.writeStringValue("manifestId", this.getManifestId());
         writer.writeStringValue("manifestVersion", this.getManifestVersion());
         writer.writeStringValue("ownerId", this.getOwnerId());
+        writer.writeCollectionOfObjectValues("owners", this.getOwners());
         writer.writeStringValue("platform", this.getPlatform());
         writer.writeStringValue("publisher", this.getPublisher());
         writer.writeEnumValue("requestStatus", this.getRequestStatus());
@@ -377,6 +387,13 @@ public class CopilotPackage extends Entity implements Parsable {
      */
     public void setOwnerId(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("ownerId", value);
+    }
+    /**
+     * Sets the owners property value. The owners property
+     * @param value Value to set for the owners property.
+     */
+    public void setOwners(@jakarta.annotation.Nullable final java.util.List<PackageAccessEntity> value) {
+        this.backingStore.set("owners", value);
     }
     /**
      * Sets the platform property value. The platform property

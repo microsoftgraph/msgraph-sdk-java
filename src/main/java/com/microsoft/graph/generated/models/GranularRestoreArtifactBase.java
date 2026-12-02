@@ -50,6 +50,14 @@ public class GranularRestoreArtifactBase extends Entity implements Parsable {
         return this.backingStore.get("completionDateTime");
     }
     /**
+     * Gets the destinationType property value. The restoration destination. The possible values are: new, inPlace, unknownFutureValue. Nullable. Use inPlace to restore to the original location.
+     * @return a {@link DestinationType}
+     */
+    @jakarta.annotation.Nullable
+    public DestinationType getDestinationType() {
+        return this.backingStore.get("destinationType");
+    }
+    /**
      * Gets the error property value. Contains error details if the restoration fails or completes with an error.
      * @return a {@link PublicError}
      */
@@ -66,6 +74,7 @@ public class GranularRestoreArtifactBase extends Entity implements Parsable {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(super.getFieldDeserializers());
         deserializerMap.put("browseSessionId", (n) -> { this.setBrowseSessionId(n.getStringValue()); });
         deserializerMap.put("completionDateTime", (n) -> { this.setCompletionDateTime(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("destinationType", (n) -> { this.setDestinationType(n.getEnumValue(DestinationType::forValue)); });
         deserializerMap.put("error", (n) -> { this.setError(n.getObjectValue(PublicError::createFromDiscriminatorValue)); });
         deserializerMap.put("restoredItemKey", (n) -> { this.setRestoredItemKey(n.getStringValue()); });
         deserializerMap.put("restoredItemPath", (n) -> { this.setRestoredItemPath(n.getStringValue()); });
@@ -141,6 +150,7 @@ public class GranularRestoreArtifactBase extends Entity implements Parsable {
         super.serialize(writer);
         writer.writeStringValue("browseSessionId", this.getBrowseSessionId());
         writer.writeOffsetDateTimeValue("completionDateTime", this.getCompletionDateTime());
+        writer.writeEnumValue("destinationType", this.getDestinationType());
         writer.writeObjectValue("error", this.getError());
         writer.writeStringValue("restoredItemKey", this.getRestoredItemKey());
         writer.writeStringValue("restoredItemPath", this.getRestoredItemPath());
@@ -163,6 +173,13 @@ public class GranularRestoreArtifactBase extends Entity implements Parsable {
      */
     public void setCompletionDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.backingStore.set("completionDateTime", value);
+    }
+    /**
+     * Sets the destinationType property value. The restoration destination. The possible values are: new, inPlace, unknownFutureValue. Nullable. Use inPlace to restore to the original location.
+     * @param value Value to set for the destinationType property.
+     */
+    public void setDestinationType(@jakarta.annotation.Nullable final DestinationType value) {
+        this.backingStore.set("destinationType", value);
     }
     /**
      * Sets the error property value. Contains error details if the restoration fails or completes with an error.

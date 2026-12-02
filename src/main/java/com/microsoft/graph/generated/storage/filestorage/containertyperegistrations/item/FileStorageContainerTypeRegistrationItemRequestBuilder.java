@@ -90,7 +90,7 @@ public class FileStorageContainerTypeRegistrationItemRequestBuilder extends Base
         return this.requestAdapter.send(requestInfo, errorMapping, FileStorageContainerTypeRegistration::createFromDiscriminatorValue);
     }
     /**
-     * Create or replace a fileStorageContainerTypeRegistration object. This method registers a fileStorageContainerType in the tenant.  For standard containers, billing must be valid for the registration to complete successfully. Settings can&apos;t be modified during registration.
+     * Create or replace a fileStorageContainerTypeRegistration object. This method registers a fileStorageContainerType in the tenant.  For container type registration and application permission grant limits, see SharePoint Embedded limits. For standard containers, billing must be valid for the registration to complete successfully. Settings can&apos;t be modified during registration.
      * @param body The request body
      * @return a {@link FileStorageContainerTypeRegistration}
      * @throws ODataError When receiving a 4XX or 5XX status code
@@ -101,7 +101,7 @@ public class FileStorageContainerTypeRegistrationItemRequestBuilder extends Base
         return patch(body, null);
     }
     /**
-     * Create or replace a fileStorageContainerTypeRegistration object. This method registers a fileStorageContainerType in the tenant.  For standard containers, billing must be valid for the registration to complete successfully. Settings can&apos;t be modified during registration.
+     * Create or replace a fileStorageContainerTypeRegistration object. This method registers a fileStorageContainerType in the tenant.  For container type registration and application permission grant limits, see SharePoint Embedded limits. For standard containers, billing must be valid for the registration to complete successfully. Settings can&apos;t be modified during registration.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link FileStorageContainerTypeRegistration}
@@ -157,7 +157,7 @@ public class FileStorageContainerTypeRegistrationItemRequestBuilder extends Base
         return requestInfo;
     }
     /**
-     * Create or replace a fileStorageContainerTypeRegistration object. This method registers a fileStorageContainerType in the tenant.  For standard containers, billing must be valid for the registration to complete successfully. Settings can&apos;t be modified during registration.
+     * Create or replace a fileStorageContainerTypeRegistration object. This method registers a fileStorageContainerType in the tenant.  For container type registration and application permission grant limits, see SharePoint Embedded limits. For standard containers, billing must be valid for the registration to complete successfully. Settings can&apos;t be modified during registration.
      * @param body The request body
      * @return a {@link RequestInformation}
      */
@@ -166,7 +166,7 @@ public class FileStorageContainerTypeRegistrationItemRequestBuilder extends Base
         return toPatchRequestInformation(body, null);
     }
     /**
-     * Create or replace a fileStorageContainerTypeRegistration object. This method registers a fileStorageContainerType in the tenant.  For standard containers, billing must be valid for the registration to complete successfully. Settings can&apos;t be modified during registration.
+     * Create or replace a fileStorageContainerTypeRegistration object. This method registers a fileStorageContainerType in the tenant.  For container type registration and application permission grant limits, see SharePoint Embedded limits. For standard containers, billing must be valid for the registration to complete successfully. Settings can&apos;t be modified during registration.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

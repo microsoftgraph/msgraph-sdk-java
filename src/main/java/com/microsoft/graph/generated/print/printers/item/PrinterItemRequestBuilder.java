@@ -4,6 +4,7 @@ import com.microsoft.graph.models.odataerrors.ODataError;
 import com.microsoft.graph.models.Printer;
 import com.microsoft.graph.print.printers.item.connectors.ConnectorsRequestBuilder;
 import com.microsoft.graph.print.printers.item.jobs.JobsRequestBuilder;
+import com.microsoft.graph.print.printers.item.pullprintprinters.PullPrintPrintersRequestBuilder;
 import com.microsoft.graph.print.printers.item.restorefactorydefaults.RestoreFactoryDefaultsRequestBuilder;
 import com.microsoft.graph.print.printers.item.shares.SharesRequestBuilder;
 import com.microsoft.graph.print.printers.item.tasktriggers.TaskTriggersRequestBuilder;
@@ -40,6 +41,14 @@ public class PrinterItemRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public JobsRequestBuilder jobs() {
         return new JobsRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * Provides operations to manage the pullPrintPrinters property of the microsoft.graph.printer entity.
+     * @return a {@link PullPrintPrintersRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public PullPrintPrintersRequestBuilder pullPrintPrinters() {
+        return new PullPrintPrintersRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Provides operations to call the restoreFactoryDefaults method.

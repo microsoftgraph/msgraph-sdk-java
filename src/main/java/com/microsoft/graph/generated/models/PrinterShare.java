@@ -69,17 +69,35 @@ public class PrinterShare extends PrinterBase implements Parsable {
         deserializerMap.put("allowedGroups", (n) -> { this.setAllowedGroups(n.getCollectionOfObjectValues(Group::createFromDiscriminatorValue)); });
         deserializerMap.put("allowedUsers", (n) -> { this.setAllowedUsers(n.getCollectionOfObjectValues(User::createFromDiscriminatorValue)); });
         deserializerMap.put("createdDateTime", (n) -> { this.setCreatedDateTime(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("holdJobsForSecureRelease", (n) -> { this.setHoldJobsForSecureRelease(n.getBooleanValue()); });
         deserializerMap.put("printer", (n) -> { this.setPrinter(n.getObjectValue(Printer::createFromDiscriminatorValue)); });
+        deserializerMap.put("pullPrintPrinter", (n) -> { this.setPullPrintPrinter(n.getObjectValue(PullPrintPrinter::createFromDiscriminatorValue)); });
         deserializerMap.put("viewPoint", (n) -> { this.setViewPoint(n.getObjectValue(PrinterShareViewpoint::createFromDiscriminatorValue)); });
         return deserializerMap;
     }
     /**
-     * Gets the printer property value. The printer that this printer share is related to.
+     * Gets the holdJobsForSecureRelease property value. Indicates whether print jobs that are sent to this printer share are held in the cloud until a user releases them at the printer.
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getHoldJobsForSecureRelease() {
+        return this.backingStore.get("holdJobsForSecureRelease");
+    }
+    /**
+     * Gets the printer property value. The printer associated with this printer share.
      * @return a {@link Printer}
      */
     @jakarta.annotation.Nullable
     public Printer getPrinter() {
         return this.backingStore.get("printer");
+    }
+    /**
+     * Gets the pullPrintPrinter property value. The pull print printer that is associated with this printer share.
+     * @return a {@link PullPrintPrinter}
+     */
+    @jakarta.annotation.Nullable
+    public PullPrintPrinter getPullPrintPrinter() {
+        return this.backingStore.get("pullPrintPrinter");
     }
     /**
      * Gets the viewPoint property value. Additional data for a printer share as viewed by the signed-in user.
@@ -100,7 +118,9 @@ public class PrinterShare extends PrinterBase implements Parsable {
         writer.writeCollectionOfObjectValues("allowedGroups", this.getAllowedGroups());
         writer.writeCollectionOfObjectValues("allowedUsers", this.getAllowedUsers());
         writer.writeOffsetDateTimeValue("createdDateTime", this.getCreatedDateTime());
+        writer.writeBooleanValue("holdJobsForSecureRelease", this.getHoldJobsForSecureRelease());
         writer.writeObjectValue("printer", this.getPrinter());
+        writer.writeObjectValue("pullPrintPrinter", this.getPullPrintPrinter());
         writer.writeObjectValue("viewPoint", this.getViewPoint());
     }
     /**
@@ -132,11 +152,25 @@ public class PrinterShare extends PrinterBase implements Parsable {
         this.backingStore.set("createdDateTime", value);
     }
     /**
-     * Sets the printer property value. The printer that this printer share is related to.
+     * Sets the holdJobsForSecureRelease property value. Indicates whether print jobs that are sent to this printer share are held in the cloud until a user releases them at the printer.
+     * @param value Value to set for the holdJobsForSecureRelease property.
+     */
+    public void setHoldJobsForSecureRelease(@jakarta.annotation.Nullable final Boolean value) {
+        this.backingStore.set("holdJobsForSecureRelease", value);
+    }
+    /**
+     * Sets the printer property value. The printer associated with this printer share.
      * @param value Value to set for the printer property.
      */
     public void setPrinter(@jakarta.annotation.Nullable final Printer value) {
         this.backingStore.set("printer", value);
+    }
+    /**
+     * Sets the pullPrintPrinter property value. The pull print printer that is associated with this printer share.
+     * @param value Value to set for the pullPrintPrinter property.
+     */
+    public void setPullPrintPrinter(@jakarta.annotation.Nullable final PullPrintPrinter value) {
+        this.backingStore.set("pullPrintPrinter", value);
     }
     /**
      * Sets the viewPoint property value. Additional data for a printer share as viewed by the signed-in user.
