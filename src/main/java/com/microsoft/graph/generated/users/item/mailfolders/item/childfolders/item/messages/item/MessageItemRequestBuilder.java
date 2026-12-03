@@ -13,6 +13,7 @@ import com.microsoft.graph.users.item.mailfolders.item.childfolders.item.message
 import com.microsoft.graph.users.item.mailfolders.item.childfolders.item.messages.item.permanentdelete.PermanentDeleteRequestBuilder;
 import com.microsoft.graph.users.item.mailfolders.item.childfolders.item.messages.item.reply.ReplyRequestBuilder;
 import com.microsoft.graph.users.item.mailfolders.item.childfolders.item.messages.item.replyall.ReplyAllRequestBuilder;
+import com.microsoft.graph.users.item.mailfolders.item.childfolders.item.messages.item.reportmessage.ReportMessageRequestBuilder;
 import com.microsoft.graph.users.item.mailfolders.item.childfolders.item.messages.item.send.SendRequestBuilder;
 import com.microsoft.graph.users.item.mailfolders.item.childfolders.item.messages.item.value.ContentRequestBuilder;
 import com.microsoft.kiota.BaseRequestBuilder;
@@ -128,6 +129,14 @@ public class MessageItemRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public ReplyAllRequestBuilder replyAll() {
         return new ReplyAllRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * Provides operations to call the reportMessage method.
+     * @return a {@link ReportMessageRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public ReportMessageRequestBuilder reportMessage() {
+        return new ReportMessageRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Provides operations to call the send method.

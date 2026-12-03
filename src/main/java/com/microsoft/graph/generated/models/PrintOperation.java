@@ -28,6 +28,7 @@ public class PrintOperation extends Entity implements Parsable {
             final String mappingValue = mappingValueNode.getStringValue();
             switch (mappingValue) {
                 case "#microsoft.graph.printerCreateOperation": return new PrinterCreateOperation();
+                case "#microsoft.graph.pullPrintPrinterCreateOperation": return new PullPrintPrinterCreateOperation();
             }
         }
         return new PrintOperation();

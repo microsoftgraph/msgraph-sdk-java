@@ -36,7 +36,7 @@ public class ComputeRightsAndInheritanceRequestBuilder extends BaseRequestBuilde
         super(requestAdapter, "{+baseurl}/security/dataSecurityAndGovernance/sensitivityLabels/computeRightsAndInheritance", rawUrl);
     }
     /**
-     * Computes the rights and inheritance for sensitivity labels based on the input content and labels.
+     * Computes the rights and inheritance for sensitivity labels based on the input content and labels. Before calling this API, ensure that your organization meets the following requirements:
      * @param body The request body
      * @return a {@link ComputeRightsAndInheritanceResult}
      * @throws ODataError When receiving a 4XX or 5XX status code
@@ -47,7 +47,7 @@ public class ComputeRightsAndInheritanceRequestBuilder extends BaseRequestBuilde
         return post(body, null);
     }
     /**
-     * Computes the rights and inheritance for sensitivity labels based on the input content and labels.
+     * Computes the rights and inheritance for sensitivity labels based on the input content and labels. Before calling this API, ensure that your organization meets the following requirements:
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link ComputeRightsAndInheritanceResult}
@@ -63,7 +63,7 @@ public class ComputeRightsAndInheritanceRequestBuilder extends BaseRequestBuilde
         return this.requestAdapter.send(requestInfo, errorMapping, ComputeRightsAndInheritanceResult::createFromDiscriminatorValue);
     }
     /**
-     * Computes the rights and inheritance for sensitivity labels based on the input content and labels.
+     * Computes the rights and inheritance for sensitivity labels based on the input content and labels. Before calling this API, ensure that your organization meets the following requirements:
      * @param body The request body
      * @return a {@link RequestInformation}
      */
@@ -72,7 +72,7 @@ public class ComputeRightsAndInheritanceRequestBuilder extends BaseRequestBuilde
         return toPostRequestInformation(body, null);
     }
     /**
-     * Computes the rights and inheritance for sensitivity labels based on the input content and labels.
+     * Computes the rights and inheritance for sensitivity labels based on the input content and labels. Before calling this API, ensure that your organization meets the following requirements:
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

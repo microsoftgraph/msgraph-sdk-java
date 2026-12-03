@@ -45,6 +45,7 @@ import com.microsoft.graph.users.item.inferenceclassification.InferenceClassific
 import com.microsoft.graph.users.item.insights.InsightsRequestBuilder;
 import com.microsoft.graph.users.item.joinedteams.JoinedTeamsRequestBuilder;
 import com.microsoft.graph.users.item.licensedetails.LicenseDetailsRequestBuilder;
+import com.microsoft.graph.users.item.lifecycle.LifecycleRequestBuilder;
 import com.microsoft.graph.users.item.mailboxsettings.MailboxSettingsRequestBuilder;
 import com.microsoft.graph.users.item.mailfolders.MailFoldersRequestBuilder;
 import com.microsoft.graph.users.item.managedappregistrations.ManagedAppRegistrationsRequestBuilder;
@@ -52,6 +53,9 @@ import com.microsoft.graph.users.item.manageddevices.ManagedDevicesRequestBuilde
 import com.microsoft.graph.users.item.manager.ManagerRequestBuilder;
 import com.microsoft.graph.users.item.memberof.MemberOfRequestBuilder;
 import com.microsoft.graph.users.item.messages.MessagesRequestBuilder;
+import com.microsoft.graph.users.item.microsoftgraphidentitygovernanceaddselfassponsor.MicrosoftGraphIdentityGovernanceAddSelfAsSponsorRequestBuilder;
+import com.microsoft.graph.users.item.microsoftgraphidentitygovernanceattest.MicrosoftGraphIdentityGovernanceAttestRequestBuilder;
+import com.microsoft.graph.users.item.microsoftgraphidentitygovernanceremoveselfassponsor.MicrosoftGraphIdentityGovernanceRemoveSelfAsSponsorRequestBuilder;
 import com.microsoft.graph.users.item.notes.NotesRequestBuilder;
 import com.microsoft.graph.users.item.oauth2permissiongrants.Oauth2PermissionGrantsRequestBuilder;
 import com.microsoft.graph.users.item.onenote.OnenoteRequestBuilder;
@@ -440,6 +444,14 @@ public class UserItemRequestBuilder extends BaseRequestBuilder {
         return new LicenseDetailsRequestBuilder(pathParameters, requestAdapter);
     }
     /**
+     * Provides operations to manage the lifecycle property of the microsoft.graph.user entity.
+     * @return a {@link LifecycleRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public LifecycleRequestBuilder lifecycle() {
+        return new LifecycleRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
      * The mailboxSettings property
      * @return a {@link MailboxSettingsRequestBuilder}
      */
@@ -494,6 +506,30 @@ public class UserItemRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public MessagesRequestBuilder messages() {
         return new MessagesRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * Provides operations to call the addSelfAsSponsor method.
+     * @return a {@link MicrosoftGraphIdentityGovernanceAddSelfAsSponsorRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public MicrosoftGraphIdentityGovernanceAddSelfAsSponsorRequestBuilder microsoftGraphIdentityGovernanceAddSelfAsSponsor() {
+        return new MicrosoftGraphIdentityGovernanceAddSelfAsSponsorRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * Provides operations to call the attest method.
+     * @return a {@link MicrosoftGraphIdentityGovernanceAttestRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public MicrosoftGraphIdentityGovernanceAttestRequestBuilder microsoftGraphIdentityGovernanceAttest() {
+        return new MicrosoftGraphIdentityGovernanceAttestRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * Provides operations to call the removeSelfAsSponsor method.
+     * @return a {@link MicrosoftGraphIdentityGovernanceRemoveSelfAsSponsorRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public MicrosoftGraphIdentityGovernanceRemoveSelfAsSponsorRequestBuilder microsoftGraphIdentityGovernanceRemoveSelfAsSponsor() {
+        return new MicrosoftGraphIdentityGovernanceRemoveSelfAsSponsorRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Provides operations to manage the notes property of the microsoft.graph.user entity.
