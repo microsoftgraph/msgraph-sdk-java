@@ -129922,6 +129922,28 @@ com.microsoft.graph.invitations.invitedusersponsors.item.DirectoryObjectItemRequ
 com.microsoft.graph.invitations.invitedusersponsors.item.DirectoryObjectItemRequestBuilder::|public|toGetRequestInformation():RequestInformation
 com.microsoft.graph.invitations.invitedusersponsors.item.DirectoryObjectItemRequestBuilder::|public|toGetRequestInformation(requestConfiguration?:java.util.function.Consumer<GetRequestConfiguration>):RequestInformation
 com.microsoft.graph.invitations.invitedusersponsors.item.DirectoryObjectItemRequestBuilder::|public|withUrl(rawUrl:String):DirectoryObjectItemRequestBuilder
+com.microsoft.graph.models.A2aAuthorization::|protected|backingStore:BackingStore
+com.microsoft.graph.models.A2aAuthorization::|public|constructor():void
+com.microsoft.graph.models.A2aAuthorization::|public|getAdditionalData():Map<String, Object>
+com.microsoft.graph.models.A2aAuthorization::|public|getBackingStore():BackingStore
+com.microsoft.graph.models.A2aAuthorization::|public|getFieldDeserializers():Map<String, java.util.function.Consumer<ParseNode>>
+com.microsoft.graph.models.A2aAuthorization::|public|getOdataType():String
+com.microsoft.graph.models.A2aAuthorization::|public|getReferenceId():String
+com.microsoft.graph.models.A2aAuthorization::|public|getType():A2aAuthorizationType
+com.microsoft.graph.models.A2aAuthorization::|public|serialize(writer:SerializationWriter):Void
+com.microsoft.graph.models.A2aAuthorization::|public|setAdditionalData(value?:Map<String, Object>):void
+com.microsoft.graph.models.A2aAuthorization::|public|setBackingStore(value:BackingStore):void
+com.microsoft.graph.models.A2aAuthorization::|public|setOdataType(value?:String):void
+com.microsoft.graph.models.A2aAuthorization::|public|setReferenceId(value?:String):void
+com.microsoft.graph.models.A2aAuthorization::|public|setType(value?:A2aAuthorizationType):void
+com.microsoft.graph.models.A2aAuthorization::|static|public|createFromDiscriminatorValue(parseNode:ParseNode):A2aAuthorization
+com.microsoft.graph.models.A2aAuthorizationType::0000-None
+com.microsoft.graph.models.A2aAuthorizationType::0001-OAuthPluginVault
+com.microsoft.graph.models.A2aAuthorizationType::0002-ApiKeyPluginVault
+com.microsoft.graph.models.A2aAuthorizationType::0003-DynamicClientRegistration
+com.microsoft.graph.models.A2aAuthorizationType::0004-ConnectionVault
+com.microsoft.graph.models.A2aAuthorizationType::0005-UnknownFutureValue
+com.microsoft.graph.models.A2aAuthorization~~>AdditionalDataHolder; BackedModel; Parsable
 com.microsoft.graph.models.AadUserConversationMember-->ConversationMember
 com.microsoft.graph.models.AadUserConversationMember::|public|constructor():void
 com.microsoft.graph.models.AadUserConversationMember::|public|getEmail():String
@@ -131790,6 +131812,40 @@ com.microsoft.graph.models.AgentIdentityBlueprintPrincipal::|public|setLifecycle
 com.microsoft.graph.models.AgentIdentityBlueprintPrincipal::|public|setManagerApplications(value?:java.util.List<UUID>):void
 com.microsoft.graph.models.AgentIdentityBlueprintPrincipal::|public|setSponsors(value?:java.util.List<DirectoryObject>):void
 com.microsoft.graph.models.AgentIdentityBlueprintPrincipal::|static|public|createFromDiscriminatorValue(parseNode:ParseNode):AgentIdentityBlueprintPrincipal
+com.microsoft.graph.models.AgentRegistration-->Entity
+com.microsoft.graph.models.AgentRegistration::|public|constructor():void
+com.microsoft.graph.models.AgentRegistration::|public|getA2aAuthorization():A2aAuthorization
+com.microsoft.graph.models.AgentRegistration::|public|getAgentCard():UntypedNode
+com.microsoft.graph.models.AgentRegistration::|public|getAgentIdentityBlueprintId():String
+com.microsoft.graph.models.AgentRegistration::|public|getAgentIdentityId():String
+com.microsoft.graph.models.AgentRegistration::|public|getCreatedBy():String
+com.microsoft.graph.models.AgentRegistration::|public|getDescription():String
+com.microsoft.graph.models.AgentRegistration::|public|getDisplayName():String
+com.microsoft.graph.models.AgentRegistration::|public|getFieldDeserializers():Map<String, java.util.function.Consumer<ParseNode>>
+com.microsoft.graph.models.AgentRegistration::|public|getLastPublishedBy():String
+com.microsoft.graph.models.AgentRegistration::|public|getManagedByAppId():String
+com.microsoft.graph.models.AgentRegistration::|public|getOriginatingStore():String
+com.microsoft.graph.models.AgentRegistration::|public|getOwnerIds():java.util.List<String>
+com.microsoft.graph.models.AgentRegistration::|public|getSourceAgentId():String
+com.microsoft.graph.models.AgentRegistration::|public|getSourceCreatedDateTime():OffsetDateTime
+com.microsoft.graph.models.AgentRegistration::|public|getSourceLastModifiedDateTime():OffsetDateTime
+com.microsoft.graph.models.AgentRegistration::|public|OdataType:String
+com.microsoft.graph.models.AgentRegistration::|public|serialize(writer:SerializationWriter):Void
+com.microsoft.graph.models.AgentRegistration::|public|setA2aAuthorization(value?:A2aAuthorization):void
+com.microsoft.graph.models.AgentRegistration::|public|setAgentCard(value?:UntypedNode):void
+com.microsoft.graph.models.AgentRegistration::|public|setAgentIdentityBlueprintId(value?:String):void
+com.microsoft.graph.models.AgentRegistration::|public|setAgentIdentityId(value?:String):void
+com.microsoft.graph.models.AgentRegistration::|public|setCreatedBy(value?:String):void
+com.microsoft.graph.models.AgentRegistration::|public|setDescription(value?:String):void
+com.microsoft.graph.models.AgentRegistration::|public|setDisplayName(value?:String):void
+com.microsoft.graph.models.AgentRegistration::|public|setLastPublishedBy(value?:String):void
+com.microsoft.graph.models.AgentRegistration::|public|setManagedByAppId(value?:String):void
+com.microsoft.graph.models.AgentRegistration::|public|setOriginatingStore(value?:String):void
+com.microsoft.graph.models.AgentRegistration::|public|setOwnerIds(value?:java.util.List<String>):void
+com.microsoft.graph.models.AgentRegistration::|public|setSourceAgentId(value?:String):void
+com.microsoft.graph.models.AgentRegistration::|public|setSourceCreatedDateTime(value?:OffsetDateTime):void
+com.microsoft.graph.models.AgentRegistration::|public|setSourceLastModifiedDateTime(value?:OffsetDateTime):void
+com.microsoft.graph.models.AgentRegistration::|static|public|createFromDiscriminatorValue(parseNode:ParseNode):AgentRegistration
 com.microsoft.graph.models.AgentUser-->User
 com.microsoft.graph.models.AgentUser::|public|constructor():void
 com.microsoft.graph.models.AgentUser::|public|getFieldDeserializers():Map<String, java.util.function.Consumer<ParseNode>>
@@ -138940,6 +138996,7 @@ com.microsoft.graph.models.ChannelMembershipType::0000-Standard
 com.microsoft.graph.models.ChannelMembershipType::0001-Private
 com.microsoft.graph.models.ChannelMembershipType::0002-UnknownFutureValue
 com.microsoft.graph.models.ChannelMembershipType::0003-Shared
+com.microsoft.graph.models.ChannelMembershipType::0004-UnTyped
 com.microsoft.graph.models.ChannelMembersNotificationRecipient-->TeamworkNotificationRecipient
 com.microsoft.graph.models.ChannelMembersNotificationRecipient::|public|constructor():void
 com.microsoft.graph.models.ChannelMembersNotificationRecipient::|public|getChannelId():String
@@ -142228,6 +142285,7 @@ com.microsoft.graph.models.CopilotPackageRequestInfo::|public|getBackingStore():
 com.microsoft.graph.models.CopilotPackageRequestInfo::|public|getFieldDeserializers():Map<String, java.util.function.Consumer<ParseNode>>
 com.microsoft.graph.models.CopilotPackageRequestInfo::|public|getIdentifier():String
 com.microsoft.graph.models.CopilotPackageRequestInfo::|public|getOdataType():String
+com.microsoft.graph.models.CopilotPackageRequestInfo::|public|getPackageVersion():String
 com.microsoft.graph.models.CopilotPackageRequestInfo::|public|getRequestedBy():EmailAddress
 com.microsoft.graph.models.CopilotPackageRequestInfo::|public|getRequestedDateTime():OffsetDateTime
 com.microsoft.graph.models.CopilotPackageRequestInfo::|public|serialize(writer:SerializationWriter):Void
@@ -142237,6 +142295,7 @@ com.microsoft.graph.models.CopilotPackageRequestInfo::|public|setAssignees(value
 com.microsoft.graph.models.CopilotPackageRequestInfo::|public|setBackingStore(value:BackingStore):void
 com.microsoft.graph.models.CopilotPackageRequestInfo::|public|setIdentifier(value?:String):void
 com.microsoft.graph.models.CopilotPackageRequestInfo::|public|setOdataType(value?:String):void
+com.microsoft.graph.models.CopilotPackageRequestInfo::|public|setPackageVersion(value?:String):void
 com.microsoft.graph.models.CopilotPackageRequestInfo::|public|setRequestedBy(value?:EmailAddress):void
 com.microsoft.graph.models.CopilotPackageRequestInfo::|public|setRequestedDateTime(value?:OffsetDateTime):void
 com.microsoft.graph.models.CopilotPackageRequestInfo::|static|public|createFromDiscriminatorValue(parseNode:ParseNode):CopilotPackageRequestInfo
@@ -150979,6 +151038,7 @@ com.microsoft.graph.models.Group::|public|getIsManagementRestricted():Boolean
 com.microsoft.graph.models.Group::|public|getIsSubscribedByMail():Boolean
 com.microsoft.graph.models.Group::|public|getLicenseProcessingState():LicenseProcessingState
 com.microsoft.graph.models.Group::|public|getMail():String
+com.microsoft.graph.models.Group::|public|getMailboxId():String
 com.microsoft.graph.models.Group::|public|getMailEnabled():Boolean
 com.microsoft.graph.models.Group::|public|getMailNickname():String
 com.microsoft.graph.models.Group::|public|getMemberOf():java.util.List<DirectoryObject>
@@ -151060,6 +151120,7 @@ com.microsoft.graph.models.Group::|public|setIsManagementRestricted(value?:Boole
 com.microsoft.graph.models.Group::|public|setIsSubscribedByMail(value?:Boolean):void
 com.microsoft.graph.models.Group::|public|setLicenseProcessingState(value?:LicenseProcessingState):void
 com.microsoft.graph.models.Group::|public|setMail(value?:String):void
+com.microsoft.graph.models.Group::|public|setMailboxId(value?:String):void
 com.microsoft.graph.models.Group::|public|setMailEnabled(value?:Boolean):void
 com.microsoft.graph.models.Group::|public|setMailNickname(value?:String):void
 com.microsoft.graph.models.Group::|public|setMemberOf(value?:java.util.List<DirectoryObject>):void
@@ -232397,6 +232458,7 @@ com.microsoft.graph.solutions.backuprestore.browsesessions.item.browse.BrowsePos
 com.microsoft.graph.solutions.backuprestore.browsesessions.item.browse.BrowsePostRequestBody::|public|getBrowseResourceType():BrowsableResourceType
 com.microsoft.graph.solutions.backuprestore.browsesessions.item.browse.BrowsePostRequestBody::|public|getFieldDeserializers():Map<String, java.util.function.Consumer<ParseNode>>
 com.microsoft.graph.solutions.backuprestore.browsesessions.item.browse.BrowsePostRequestBody::|public|getFilter():String
+com.microsoft.graph.solutions.backuprestore.browsesessions.item.browse.BrowsePostRequestBody::|public|getOptimizedBrowse():Boolean
 com.microsoft.graph.solutions.backuprestore.browsesessions.item.browse.BrowsePostRequestBody::|public|getOrderBy():BrowseQueryOrder
 com.microsoft.graph.solutions.backuprestore.browsesessions.item.browse.BrowsePostRequestBody::|public|serialize(writer:SerializationWriter):Void
 com.microsoft.graph.solutions.backuprestore.browsesessions.item.browse.BrowsePostRequestBody::|public|setAdditionalData(value?:Map<String, Object>):void
@@ -232404,6 +232466,7 @@ com.microsoft.graph.solutions.backuprestore.browsesessions.item.browse.BrowsePos
 com.microsoft.graph.solutions.backuprestore.browsesessions.item.browse.BrowsePostRequestBody::|public|setBrowseLocationItemKey(value?:String):void
 com.microsoft.graph.solutions.backuprestore.browsesessions.item.browse.BrowsePostRequestBody::|public|setBrowseResourceType(value?:BrowsableResourceType):void
 com.microsoft.graph.solutions.backuprestore.browsesessions.item.browse.BrowsePostRequestBody::|public|setFilter(value?:String):void
+com.microsoft.graph.solutions.backuprestore.browsesessions.item.browse.BrowsePostRequestBody::|public|setOptimizedBrowse(value?:Boolean):void
 com.microsoft.graph.solutions.backuprestore.browsesessions.item.browse.BrowsePostRequestBody::|public|setOrderBy(value?:BrowseQueryOrder):void
 com.microsoft.graph.solutions.backuprestore.browsesessions.item.browse.BrowsePostRequestBody::|static|public|createFromDiscriminatorValue(parseNode:ParseNode):BrowsePostRequestBody
 com.microsoft.graph.solutions.backuprestore.browsesessions.item.browse.BrowsePostRequestBody~~>AdditionalDataHolder; BackedModel; Parsable

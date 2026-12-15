@@ -82,17 +82,18 @@ public class CopilotPackageRequestInfo implements AdditionalDataHolder, BackedMo
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(7);
         deserializerMap.put("additionalMetadata", (n) -> { this.setAdditionalMetadata(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
         deserializerMap.put("assignees", (n) -> { this.setAssignees(n.getCollectionOfObjectValues(CopilotPackageRequestPrincipal::createFromDiscriminatorValue)); });
         deserializerMap.put("identifier", (n) -> { this.setIdentifier(n.getStringValue()); });
         deserializerMap.put("@odata.type", (n) -> { this.setOdataType(n.getStringValue()); });
+        deserializerMap.put("packageVersion", (n) -> { this.setPackageVersion(n.getStringValue()); });
         deserializerMap.put("requestedBy", (n) -> { this.setRequestedBy(n.getObjectValue(EmailAddress::createFromDiscriminatorValue)); });
         deserializerMap.put("requestedDateTime", (n) -> { this.setRequestedDateTime(n.getOffsetDateTimeValue()); });
         return deserializerMap;
     }
     /**
-     * Gets the identifier property value. The business request identifier returned by Governance, or null when unavailable. Not a requester identity, title identifier, correlation identifier, or Graph resource key or address. Uniqueness and lifetime stability are not guaranteed. No existing Graph operation in this proposal consumes this value.
+     * Gets the identifier property value. The business request identifier returned by Governance, or null when unavailable. Not a requester identity, title identifier, correlation identifier, or Graph resource key or address. Uniqueness and lifetime stability are not guaranteed. For supported access and hiring requests, the approve action accepts this value as the requestId of the current logical request under the bound title and the required packageVersion; it does not identify an immutable submission.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -106,6 +107,14 @@ public class CopilotPackageRequestInfo implements AdditionalDataHolder, BackedMo
     @jakarta.annotation.Nullable
     public String getOdataType() {
         return this.backingStore.get("odataType");
+    }
+    /**
+     * Gets the packageVersion property value. The stored package version of this individual request. A nonblank source version is copied verbatim, without trimming or selecting a default. Null when the source version is missing, empty, whitespace-only, or otherwise unavailable. Not the package&apos;s current or latest version. A null value cannot be used as the required packageVersion for approve.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getPackageVersion() {
+        return this.backingStore.get("packageVersion");
     }
     /**
      * Gets the requestedBy property value. The display name and contact address of the first explicitly assigned principal. The address may be a mail address or user principal name. Null only when there are no explicit assignees; a present first assignee may have null name and address. The first principal may be a user, group, or agent; requestedBy does not identify the request creator.
@@ -162,7 +171,7 @@ public class CopilotPackageRequestInfo implements AdditionalDataHolder, BackedMo
         this.backingStore = value;
     }
     /**
-     * Sets the identifier property value. The business request identifier returned by Governance, or null when unavailable. Not a requester identity, title identifier, correlation identifier, or Graph resource key or address. Uniqueness and lifetime stability are not guaranteed. No existing Graph operation in this proposal consumes this value.
+     * Sets the identifier property value. The business request identifier returned by Governance, or null when unavailable. Not a requester identity, title identifier, correlation identifier, or Graph resource key or address. Uniqueness and lifetime stability are not guaranteed. For supported access and hiring requests, the approve action accepts this value as the requestId of the current logical request under the bound title and the required packageVersion; it does not identify an immutable submission.
      * @param value Value to set for the identifier property.
      */
     public void setIdentifier(@jakarta.annotation.Nullable final String value) {
@@ -174,6 +183,13 @@ public class CopilotPackageRequestInfo implements AdditionalDataHolder, BackedMo
      */
     public void setOdataType(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("odataType", value);
+    }
+    /**
+     * Sets the packageVersion property value. The stored package version of this individual request. A nonblank source version is copied verbatim, without trimming or selecting a default. Null when the source version is missing, empty, whitespace-only, or otherwise unavailable. Not the package&apos;s current or latest version. A null value cannot be used as the required packageVersion for approve.
+     * @param value Value to set for the packageVersion property.
+     */
+    public void setPackageVersion(@jakarta.annotation.Nullable final String value) {
+        this.backingStore.set("packageVersion", value);
     }
     /**
      * Sets the requestedBy property value. The display name and contact address of the first explicitly assigned principal. The address may be a mail address or user principal name. Null only when there are no explicit assignees; a present first assignee may have null name and address. The first principal may be a user, group, or agent; requestedBy does not identify the request creator.

@@ -78,19 +78,21 @@ public class JobsRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/print/pullPrintPrinters/{pullPrintPrinter%2Did}/jobs{?%24count,%24expand,%24filter,%24orderby,%24search,%24select,%24skip,%24top}", rawUrl);
     }
     /**
-     * The list of jobs that are queued for printing by the printer/printerShare.
+     * Get a list of the print jobs that are queued for a pullPrintPrinter. Jobs sent to a pull print printer are held until a user releases them at a member printer.
      * @return a {@link PrintJobCollectionResponse}
      * @throws ODataError When receiving a 4XX or 5XX status code
+     * @see <a href="https://learn.microsoft.com/graph/api/pullprintprinter-list-jobs?view=graph-rest-1.0">Find more info here</a>
      */
     @jakarta.annotation.Nullable
     public PrintJobCollectionResponse get() {
         return get(null);
     }
     /**
-     * The list of jobs that are queued for printing by the printer/printerShare.
+     * Get a list of the print jobs that are queued for a pullPrintPrinter. Jobs sent to a pull print printer are held until a user releases them at a member printer.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link PrintJobCollectionResponse}
      * @throws ODataError When receiving a 4XX or 5XX status code
+     * @see <a href="https://learn.microsoft.com/graph/api/pullprintprinter-list-jobs?view=graph-rest-1.0">Find more info here</a>
      */
     @jakarta.annotation.Nullable
     public PrintJobCollectionResponse get(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
@@ -125,7 +127,7 @@ public class JobsRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, PrintJob::createFromDiscriminatorValue);
     }
     /**
-     * The list of jobs that are queued for printing by the printer/printerShare.
+     * Get a list of the print jobs that are queued for a pullPrintPrinter. Jobs sent to a pull print printer are held until a user releases them at a member printer.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -133,7 +135,7 @@ public class JobsRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * The list of jobs that are queued for printing by the printer/printerShare.
+     * Get a list of the print jobs that are queued for a pullPrintPrinter. Jobs sent to a pull print printer are held until a user releases them at a member printer.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -179,7 +181,7 @@ public class JobsRequestBuilder extends BaseRequestBuilder {
         return new JobsRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * The list of jobs that are queued for printing by the printer/printerShare.
+     * Get a list of the print jobs that are queued for a pullPrintPrinter. Jobs sent to a pull print printer are held until a user releases them at a member printer.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

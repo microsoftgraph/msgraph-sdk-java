@@ -68,7 +68,7 @@ public class SinglePropertySchema implements AdditionalDataHolder, BackedModel, 
         return deserializerMap;
     }
     /**
-     * Gets the name property value. The name of the property.
+     * Gets the name property value. The column name that appears as a property in a result row.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -84,7 +84,7 @@ public class SinglePropertySchema implements AdditionalDataHolder, BackedModel, 
         return this.backingStore.get("odataType");
     }
     /**
-     * Gets the type property value. The type of the property.
+     * Gets the type property value. The data type of the result column.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -118,7 +118,7 @@ public class SinglePropertySchema implements AdditionalDataHolder, BackedModel, 
         this.backingStore = value;
     }
     /**
-     * Sets the name property value. The name of the property.
+     * Sets the name property value. The column name that appears as a property in a result row.
      * @param value Value to set for the name property.
      */
     public void setName(@jakarta.annotation.Nullable final String value) {
@@ -132,7 +132,7 @@ public class SinglePropertySchema implements AdditionalDataHolder, BackedModel, 
         this.backingStore.set("odataType", value);
     }
     /**
-     * Sets the type property value. The type of the property.
+     * Sets the type property value. The data type of the result column.
      * @param value Value to set for the type property.
      */
     public void setType(@jakarta.annotation.Nullable final String value) {
