@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [6.76.0](https://github.com/microsoftgraph/msgraph-sdk-java/compare/v6.75.0...v6.76.0) (2026-12-15)
+
+
+### Features
+
+* update v1.0 generated models and request builders ([#2738](https://github.com/microsoftgraph/msgraph-sdk-java/issues/2738)) ([dfa8731](https://github.com/microsoftgraph/msgraph-sdk-java/commit/dfa87313541d40b5265e2db4e175a773c3fb49a1))
+
 ## [6.75.0](https://github.com/microsoftgraph/msgraph-sdk-java/compare/v6.74.0...v6.75.0) (2026-12-03)
 
 
